@@ -1,0 +1,15 @@
+name: Retirer la signature du manifeste 11.0.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corriger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Supprimer sophon-update.json.sig de la release 11.0.2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete-asset Sophon-V11.0.2 sophon-update.json.sig --repo "$GITHUB_REPOSITORY" --yes
+          gh release view Sophon-V11.0.2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
