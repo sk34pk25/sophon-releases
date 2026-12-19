@@ -1,0 +1,49 @@
+name: Publier SOPHON 11.0.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telecharger et reassembler
+        run: |
+          set -e
+          mkdir -p dist dl
+          curl -sSL --retry 3 -o dl/linux-targz-aa "https://muse.ai/files/1510045445523144/1739831197764703/mld4r2ozs6yu42cacnwnjxrs/linux-targz-aa"
+          curl -sSL --retry 3 -o dl/linux-targz-ab "https://muse.ai/files/1510045445523144/1661233458814030/19a83qa052hw2jkpvq4eumxb/linux-targz-ab"
+          curl -sSL --retry 3 -o dl/linux-targz-ac "https://muse.ai/files/1510045445523144/1329449762670765/r53jxoyc38tvwhbqw997qdhy/linux-targz-ac"
+          curl -sSL --retry 3 -o dl/linux-targz-ad "https://muse.ai/files/1510045445523144/1494817185357811/y3mn7rl3hcl6wltszbv7usag/linux-targz-ad"
+          cat dl/linux-targz-aa dl/linux-targz-ab dl/linux-targz-ac dl/linux-targz-ad > "dist/SOPHON-11.0.0-Linux-x64.tar.gz"
+          curl -sSL --retry 3 -o dl/linux-appimage-aa "https://muse.ai/files/1510045445523144/1152381407551804/kb2d5sodzjjctc60ea05xsut/linux-appimage-aa"
+          curl -sSL --retry 3 -o dl/linux-appimage-ab "https://muse.ai/files/1510045445523144/2563140987514721/m0acao49u443hbrc6t66crcp/linux-appimage-ab"
+          curl -sSL --retry 3 -o dl/linux-appimage-ac "https://muse.ai/files/1510045445523144/1034025259129712/ydg8k4fnwv2clsptvh4iq6ua/linux-appimage-ac"
+          curl -sSL --retry 3 -o dl/linux-appimage-ad "https://muse.ai/files/1510045445523144/1650235106157966/p9xehbp9ddcl8q16k0zsieoc/linux-appimage-ad"
+          cat dl/linux-appimage-aa dl/linux-appimage-ab dl/linux-appimage-ac dl/linux-appimage-ad > "dist/SOPHON-11.0.0-Linux-x86_64.AppImage"
+          curl -sSL --retry 3 -o dl/windows-zip-aa "https://muse.ai/files/1510045445523144/1324459036521086/ucfocdciu64ntkid8fja2f2x/windows-zip-aa"
+          curl -sSL --retry 3 -o dl/windows-zip-ab "https://muse.ai/files/1510045445523144/1521888339864681/7x7naggkdo8vjdtcj9uxdu3c/windows-zip-ab"
+          curl -sSL --retry 3 -o dl/windows-zip-ac "https://muse.ai/files/1510045445523144/1804838714079082/hgpnjdb4u7h2drxq64f41m6w/windows-zip-ac"
+          curl -sSL --retry 3 -o dl/windows-zip-ad "https://muse.ai/files/1510045445523144/2928947157460939/zx6x8grw03m1rggj3scffvxi/windows-zip-ad"
+          cat dl/windows-zip-aa dl/windows-zip-ab dl/windows-zip-ac dl/windows-zip-ad > "dist/SOPHON-11.0.0-Windows-x64.zip"
+          curl -sSL --retry 3 -o dl/macos-arm64-aa "https://muse.ai/files/1510045445523144/3041426146201410/2sywn4ejyfu2xlgos2pk91ys/macos-arm64-aa"
+          curl -sSL --retry 3 -o dl/macos-arm64-ab "https://muse.ai/files/1510045445523144/1900325761060923/8v1r2cwizl6dzkrq1oq59w92/macos-arm64-ab"
+          curl -sSL --retry 3 -o dl/macos-arm64-ac "https://muse.ai/files/1510045445523144/1730265655109873/d487uonmkb7eb3vfj84bjra6/macos-arm64-ac"
+          curl -sSL --retry 3 -o dl/macos-arm64-ad "https://muse.ai/files/1510045445523144/3610794749093495/7r8lkjhi8gc43pb5g5v4was5/macos-arm64-ad"
+          cat dl/macos-arm64-aa dl/macos-arm64-ab dl/macos-arm64-ac dl/macos-arm64-ad > "dist/SOPHON-11.0.0-macOS-arm64.zip"
+          curl -sSL --retry 3 -o dl/macos-x64-aa "https://muse.ai/files/1510045445523144/1524057212934515/zp8efpgii7okbgobwtfel4st/macos-x64-aa"
+          curl -sSL --retry 3 -o dl/macos-x64-ab "https://muse.ai/files/1510045445523144/1552158493460477/8jtg2g4rb3dws9perepi03x1/macos-x64-ab"
+          curl -sSL --retry 3 -o dl/macos-x64-ac "https://muse.ai/files/1510045445523144/1042968338143167/7rl9s78y7oz0ddj8254ijhq2/macos-x64-ac"
+          curl -sSL --retry 3 -o dl/macos-x64-ad "https://muse.ai/files/1510045445523144/1178013838423336/8bealuygzvh9tmpjj1riagxw/macos-x64-ad"
+          cat dl/macos-x64-aa dl/macos-x64-ab dl/macos-x64-ac dl/macos-x64-ad > "dist/SOPHON-11.0.0-macOS-x64.zip"
+          curl -sSL --retry 3 -o "dist/NOTES-cross-win-mac.txt" "https://muse.ai/files/1510045445523144/1839804130627999/zcd7bjnzlrubaval1gs0ac7j/NOTES-cross-win-mac.txt"
+          curl -sSL --retry 3 -o "dist/SHA256SUMS-cross.txt" "https://muse.ai/files/1510045445523144/1192368950422903/1sehzdrg6xbbrtphhqgkroik/SHA256SUMS-cross.txt"
+          curl -sSL --retry 3 -o "dist/SHA256SUMS-linux.txt" "https://muse.ai/files/1510045445523144/1180043357748119/emzmy8lw6jfpyy9qc01zmbvu/SHA256SUMS-linux.txt"
+          cd dist
+          cat SHA256SUMS-cross.txt SHA256SUMS-linux.txt > ALL-SUMS.txt
+          sha256sum -c ALL-SUMS.txt
+      - name: Creer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create Sophon-V11.0.0 --repo "$GITHUB_REPOSITORY" --title "SOPHON 11.0.0" --notes "SOPHON 11.0.0 - executables Linux, Windows et macOS. Windows : decompresser le zip puis lancer SOPHON.exe (non signe, avertissement SmartScreen possible). macOS : decompresser le zip, signature ad hoc sans notarisation ; premier lancement par clic droit puis Ouvrir. Verifiez les telechargements avec les fichiers SHA256SUMS joints." dist/SOPHON-11.0.0-Linux-x86_64.AppImage dist/SOPHON-11.0.0-Linux-x64.tar.gz dist/SOPHON-11.0.0-Windows-x64.zip dist/SOPHON-11.0.0-macOS-x64.zip dist/SOPHON-11.0.0-macOS-arm64.zip dist/SHA256SUMS-cross.txt dist/SHA256SUMS-linux.txt dist/NOTES-cross-win-mac.txt
