@@ -1,0 +1,71 @@
+name: Publier SOPHON 11.0.1
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telecharger et reassembler
+        run: |
+          set -e
+          dl() { for i in 1 2 3 4 5; do curl -sSL --http1.1 -C - -o "$1" "$2" && return 0; sleep 3; done; return 1; }
+          mkdir -p dist dl
+          dl dl/dmg-arm64-aa "https://muse.ai/files/1510045445523144/1168428612785177/ug3kdb8wnkgdl3u0a4vjrfwb/dmg-arm64-aa"
+          dl dl/dmg-arm64-ab "https://muse.ai/files/1510045445523144/1181271157605623/m9en1oeznsu5a09u6mbsnrkl/dmg-arm64-ab"
+          dl dl/dmg-arm64-ac "https://muse.ai/files/1510045445523144/2017965836173409/2swaj59mp34bgobxwclifcnj/dmg-arm64-ac"
+          dl dl/dmg-arm64-ad "https://muse.ai/files/1510045445523144/2381918515714513/nu4nq2rn2eyksx55009wq9g5/dmg-arm64-ad"
+          dl dl/dmg-arm64-ae "https://muse.ai/files/1510045445523144/1871061537380749/x4w7ru2gfpky7fc6wyak3pzj/dmg-arm64-ae"
+          dl dl/dmg-arm64-af "https://muse.ai/files/1510045445523144/1772952371499345/87kblgt40xd9669zsfb9f376/dmg-arm64-af"
+          dl dl/dmg-arm64-ag "https://muse.ai/files/1510045445523144/1511672047561603/xk11ry5eajnck4exquwgafi6/dmg-arm64-ag"
+          cat dl/dmg-arm64-aa dl/dmg-arm64-ab dl/dmg-arm64-ac dl/dmg-arm64-ad dl/dmg-arm64-ae dl/dmg-arm64-af dl/dmg-arm64-ag > "dist/SOPHON-11.0.1-macOS-arm64.dmg"
+          echo "8a3562e3c70ca7306322185c1eef3b2376fc9447aabb73db6ca9f5840fb45c31  dist/SOPHON-11.0.1-macOS-arm64.dmg" | sha256sum -c -
+          dl dl/dmg-x64-aa "https://muse.ai/files/1510045445523144/3130073777337818/7gnewkvls6hb6n7zym4zacok/dmg-x64-aa"
+          dl dl/dmg-x64-ab "https://muse.ai/files/1510045445523144/2121396808523606/wzd23u6sb31f4tw9b33adgvn/dmg-x64-ab"
+          dl dl/dmg-x64-ac "https://muse.ai/files/1510045445523144/1948638502962500/vo0od9dhnatrcg5ngupk1hx0/dmg-x64-ac"
+          dl dl/dmg-x64-ad "https://muse.ai/files/1510045445523144/1671238897495662/v9hj88p8ctp347jnzseor3vr/dmg-x64-ad"
+          dl dl/dmg-x64-ae "https://muse.ai/files/1510045445523144/1650514779709201/iu3dmncbb3p9lyowq251e3g5/dmg-x64-ae"
+          dl dl/dmg-x64-af "https://muse.ai/files/1510045445523144/1150651004609884/orzny97d9jznb8coyserygne/dmg-x64-af"
+          dl dl/dmg-x64-ag "https://muse.ai/files/1510045445523144/1712957830571380/j9jut70t3x6jfwa48m3bfrvb/dmg-x64-ag"
+          cat dl/dmg-x64-aa dl/dmg-x64-ab dl/dmg-x64-ac dl/dmg-x64-ad dl/dmg-x64-ae dl/dmg-x64-af dl/dmg-x64-ag > "dist/SOPHON-11.0.1-macOS-x64.dmg"
+          echo "65496d7d881910d7235cbd309b8780d185dd996782934ec95fed223dd404deae  dist/SOPHON-11.0.1-macOS-x64.dmg" | sha256sum -c -
+          dl dl/appimage-aa "https://muse.ai/files/1510045445523144/2196964674523401/0xyas9lpfvzakzrh9h757uxm/appimage-aa"
+          dl dl/appimage-ab "https://muse.ai/files/1510045445523144/1029629670212811/sthwpizbqgfilxe9ojmnungx/appimage-ab"
+          dl dl/appimage-ac "https://muse.ai/files/1510045445523144/1877371829970235/bq8j68c10qn9yytr2k1nbh7y/appimage-ac"
+          dl dl/appimage-ad "https://muse.ai/files/1510045445523144/1128683383337283/5tc4a6g8myt793b9yrpv7uvk/appimage-ad"
+          cat dl/appimage-aa dl/appimage-ab dl/appimage-ac dl/appimage-ad > "dist/SOPHON-11.0.1-Linux-x86_64.AppImage"
+          echo "f1afce6398ba2556d97a285b301eed80a6070c4730652631a52dce5acbf61566  dist/SOPHON-11.0.1-Linux-x86_64.AppImage" | sha256sum -c -
+          dl dl/targz-aa "https://muse.ai/files/1510045445523144/2111012172939432/a4qhzbkk6zlxknb73mysgf78/targz-aa"
+          dl dl/targz-ab "https://muse.ai/files/1510045445523144/29526636023652885/2de4hpk8gcwm6mzjkaif073u/targz-ab"
+          dl dl/targz-ac "https://muse.ai/files/1510045445523144/1903689297482138/mdo0fbmq1q7iaqmdu5brp6wd/targz-ac"
+          dl dl/targz-ad "https://muse.ai/files/1510045445523144/2201889224054282/a7gg1oof5ralrly5hpf7bs8e/targz-ad"
+          cat dl/targz-aa dl/targz-ab dl/targz-ac dl/targz-ad > "dist/SOPHON-11.0.1-Linux-x64.tar.gz"
+          echo "092e2eaffe53f2ae6372e76563361972d20b3b36a987721d8fe03d567f899289  dist/SOPHON-11.0.1-Linux-x64.tar.gz" | sha256sum -c -
+          dl dl/winzip-aa "https://muse.ai/files/1510045445523144/2303472813562992/tl95cn84pksm7fonv0q94rp2/winzip-aa"
+          dl dl/winzip-ab "https://muse.ai/files/1510045445523144/2099379024053022/p0ivgdyyc3iv8jc8bxtt5w99/winzip-ab"
+          dl dl/winzip-ac "https://muse.ai/files/1510045445523144/2690998314653758/g9s7i6lft9a96oe9g2wm0m0a/winzip-ac"
+          dl dl/winzip-ad "https://muse.ai/files/1510045445523144/1727722312099256/9h76mv8cbvrvhc502rxgba48/winzip-ad"
+          cat dl/winzip-aa dl/winzip-ab dl/winzip-ac dl/winzip-ad > "dist/SOPHON-11.0.1-Windows-x64.zip"
+          echo "bd1c3df5efde7707b9795c165df66afa31ea3f83ab742c2d7d5742903fee8dd3  dist/SOPHON-11.0.1-Windows-x64.zip" | sha256sum -c -
+          dl dl/macx64-aa "https://muse.ai/files/1510045445523144/1152502000733366/5qaiwpwq2ssd5mir2w4j9eui/macx64-aa"
+          dl dl/macx64-ab "https://muse.ai/files/1510045445523144/1711641433835339/uyg6rx3rztsq66pw7h02adks/macx64-ab"
+          dl dl/macx64-ac "https://muse.ai/files/1510045445523144/1167975486140908/t79lhdtyo9xy1ju38tjv4f6t/macx64-ac"
+          dl dl/macx64-ad "https://muse.ai/files/1510045445523144/1887929312394414/x71klc8s35c7ihtev8k17t6v/macx64-ad"
+          cat dl/macx64-aa dl/macx64-ab dl/macx64-ac dl/macx64-ad > "dist/SOPHON-11.0.1-macOS-x64.zip"
+          echo "346130cb047299788f12ec0df2f774e28148dabe2e96daa29d91f49d302833c1  dist/SOPHON-11.0.1-macOS-x64.zip" | sha256sum -c -
+          dl dl/macarm-aa "https://muse.ai/files/1510045445523144/29774573465513750/8vuqw6600yz9vu2hs1lz9g1e/macarm-aa"
+          dl dl/macarm-ab "https://muse.ai/files/1510045445523144/1702801394812502/ucdtfj6lncfiwsfdhurfzb1v/macarm-ab"
+          dl dl/macarm-ac "https://muse.ai/files/1510045445523144/2657403611440301/tdekn6pgvk1arpq9q4ukri9k/macarm-ac"
+          dl dl/macarm-ad "https://muse.ai/files/1510045445523144/2337193441011519/fqaradzh017vocbgkjwz1rje/macarm-ad"
+          cat dl/macarm-aa dl/macarm-ab dl/macarm-ac dl/macarm-ad > "dist/SOPHON-11.0.1-macOS-arm64.zip"
+          echo "b033a377f670643554ca7c0ac6aa6b5352589e1feb2628d95abc543d2c46b614  dist/SOPHON-11.0.1-macOS-arm64.zip" | sha256sum -c -
+          dl dist/sophon-update.json "https://muse.ai/files/1510045445523144/1116300118120251/e4u26hk82we3dk38nmnnkr4e/sophon-update.json"
+          dl dist/SHA256SUMS-cross.txt "https://muse.ai/files/1510045445523144/1219086290641679/cgzyt2t19r73z26ap9uby4vj/SHA256SUMS-cross.txt"
+          dl dist/SHA256SUMS-linux.txt "https://muse.ai/files/1510045445523144/1184200064082869/elxibtu8jtivnfmzdy5r0mpa/SHA256SUMS-linux.txt"
+          dl dist/notes-11.0.1.md "https://muse.ai/files/1510045445523144/1976268953352038/enszmltp11s2zq62jptmsc9k/notes-11.0.1.md"
+      - name: Creer la release 11.0.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create Sophon-V11.0.1 --repo "$GITHUB_REPOSITORY" --title "SOPHON 11.0.1" --notes-file dist/notes-11.0.1.md dist/SOPHON-11.0.1-macOS-arm64.dmg dist/SOPHON-11.0.1-macOS-x64.dmg dist/sophon-update.json dist/SOPHON-11.0.1-Linux-x86_64.AppImage dist/SOPHON-11.0.1-Linux-x64.tar.gz dist/SOPHON-11.0.1-Windows-x64.zip dist/SOPHON-11.0.1-macOS-x64.zip dist/SOPHON-11.0.1-macOS-arm64.zip dist/SHA256SUMS-cross.txt dist/SHA256SUMS-linux.txt
