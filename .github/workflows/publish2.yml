@@ -1,0 +1,37 @@
+name: Ajouter les disques Mac a la 11.0.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ajouter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telecharger et reassembler
+        run: |
+          set -e
+          mkdir -p dist dl
+          curl -sSL --retry 3 -o dl/dmg-arm64-aa "https://muse.ai/files/1510045445523144/2656394391529326/nbc5sqo0v0elfo0i5p2y01ar/dmg-arm64-aa"
+          curl -sSL --retry 3 -o dl/dmg-arm64-ab "https://muse.ai/files/1510045445523144/1488830433227418/x5zjctvdwydcj5fd2fb9p91w/dmg-arm64-ab"
+          curl -sSL --retry 3 -o dl/dmg-arm64-ac "https://muse.ai/files/1510045445523144/1951131796656872/9kk6excudxt5s9xo25zt0e3j/dmg-arm64-ac"
+          curl -sSL --retry 3 -o dl/dmg-arm64-ad "https://muse.ai/files/1510045445523144/2691615991298563/f2tbpanbtgcyas2m0nsg100o/dmg-arm64-ad"
+          curl -sSL --retry 3 -o dl/dmg-arm64-ae "https://muse.ai/files/1510045445523144/1504258711647364/u85s88s9syhzo2gjhczhe6jp/dmg-arm64-ae"
+          curl -sSL --retry 3 -o dl/dmg-arm64-af "https://muse.ai/files/1510045445523144/4526739094210534/l9vuvjclxhvb77ydgdqec192/dmg-arm64-af"
+          curl -sSL --retry 3 -o dl/dmg-arm64-ag "https://muse.ai/files/1510045445523144/4713885615561452/krk8jn5khteh0e1829i8sslq/dmg-arm64-ag"
+          cat dl/dmg-arm64-aa dl/dmg-arm64-ab dl/dmg-arm64-ac dl/dmg-arm64-ad dl/dmg-arm64-ae dl/dmg-arm64-af dl/dmg-arm64-ag > "dist/SOPHON-11.0.0-macOS-arm64.dmg"
+          echo "644483e47543fa5766e69c1de2ebb45c36cb4fba4b84ae7225900ef0a95529d7  dist/SOPHON-11.0.0-macOS-arm64.dmg" | sha256sum -c -
+          curl -sSL --retry 3 -o dl/dmg-x64-aa "https://muse.ai/files/1510045445523144/1804722550619065/vdojztk7ai4cux311w7727wk/dmg-x64-aa"
+          curl -sSL --retry 3 -o dl/dmg-x64-ab "https://muse.ai/files/1510045445523144/1877804319911629/sf8mcnrz8htcu3zn0unjnpa8/dmg-x64-ab"
+          curl -sSL --retry 3 -o dl/dmg-x64-ac "https://muse.ai/files/1510045445523144/1485755863750025/nkkqzmfkyyjozu32d5x1a7rm/dmg-x64-ac"
+          curl -sSL --retry 3 -o dl/dmg-x64-ad "https://muse.ai/files/1510045445523144/1721416779495258/0b6wv85fcivxnofg927na8ca/dmg-x64-ad"
+          curl -sSL --retry 3 -o dl/dmg-x64-ae "https://muse.ai/files/1510045445523144/1720803922980282/yvg7p8j4d7ea4oew5upld8mq/dmg-x64-ae"
+          curl -sSL --retry 3 -o dl/dmg-x64-af "https://muse.ai/files/1510045445523144/1713969083719176/dhzuhgroq9tiqu2of2udjbug/dmg-x64-af"
+          curl -sSL --retry 3 -o dl/dmg-x64-ag "https://muse.ai/files/1510045445523144/1494626555947799/k7a1h8ut0sttb0ee7wj0byjo/dmg-x64-ag"
+          cat dl/dmg-x64-aa dl/dmg-x64-ab dl/dmg-x64-ac dl/dmg-x64-ad dl/dmg-x64-ae dl/dmg-x64-af dl/dmg-x64-ag > "dist/SOPHON-11.0.0-macOS-x64.dmg"
+          echo "c4de1d8ca615064f592579873f1f2958db55da406ee17f3f7b3dd2b5bf833e0f  dist/SOPHON-11.0.0-macOS-x64.dmg" | sha256sum -c -
+          curl -sSL --retry 3 -o dist/sophon-update.json "https://muse.ai/files/1510045445523144/1728262605683940/krzyoclafof6dsk5m210rnve/sophon-update.json"
+      - name: Ajouter a la release existante
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload Sophon-V11.0.0 --repo "$GITHUB_REPOSITORY" dist/SOPHON-11.0.0-macOS-arm64.dmg dist/SOPHON-11.0.0-macOS-x64.dmg dist/sophon-update.json
