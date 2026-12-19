@@ -1,0 +1,92 @@
+name: Publier SOPHON 11.0.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telecharger et reassembler
+        run: |
+          set -e
+          dl() { for i in 1 2 3 4 5; do curl -sSL --http1.1 -C - -o "$1" "$2" && return 0; sleep 3; done; return 1; }
+          mkdir -p dist dl
+          dl dl/dmg-arm64-aa "https://muse.ai/files/1510045445523144/1830075344772972/ngvtkgxpwsuk2xjzvf77bzas/SOPHON-11.0.2-macOS-arm64.dmg.aa"
+          dl dl/dmg-arm64-ab "https://muse.ai/files/1510045445523144/2827255174338565/b7gfowwetcaqyuu1x76me42q/SOPHON-11.0.2-macOS-arm64.dmg.ab"
+          dl dl/dmg-arm64-ac "https://muse.ai/files/1510045445523144/1230738976149384/meqma61vu8nkh03fk0h8zsov/SOPHON-11.0.2-macOS-arm64.dmg.ac"
+          dl dl/dmg-arm64-ad "https://muse.ai/files/1510045445523144/2248599329367843/t29ssuwnlxteeodn96cxyrp5/SOPHON-11.0.2-macOS-arm64.dmg.ad"
+          dl dl/dmg-arm64-ae "https://muse.ai/files/1510045445523144/1179808931208000/23pjssrn21ade66rvnp4jtq5/SOPHON-11.0.2-macOS-arm64.dmg.ae"
+          dl dl/dmg-arm64-af "https://muse.ai/files/1510045445523144/1171904915433769/1kg1beh2mmrtrikl7q4eirre/SOPHON-11.0.2-macOS-arm64.dmg.af"
+          dl dl/dmg-arm64-ag "https://muse.ai/files/1510045445523144/2129661837685468/lo770cdj907ywz13oz70mft4/SOPHON-11.0.2-macOS-arm64.dmg.ag"
+          cat dl/dmg-arm64-aa dl/dmg-arm64-ab dl/dmg-arm64-ac dl/dmg-arm64-ad dl/dmg-arm64-ae dl/dmg-arm64-af dl/dmg-arm64-ag > "dist/SOPHON-11.0.2-macOS-arm64.dmg"
+          echo "a535b09339b5f5a4acb529065f0f50dfedefa089b69597e5c6c678150504a80f  dist/SOPHON-11.0.2-macOS-arm64.dmg" | sha256sum -c -
+          dl dl/dmg-x64-aa "https://muse.ai/files/1510045445523144/4671984416454088/w0nben7ve144dsj7ry8x85kk/SOPHON-11.0.2-macOS-x64.dmg.aa"
+          dl dl/dmg-x64-ab "https://muse.ai/files/1510045445523144/1486042556989073/zk58da21islwqp4w5f8rdppq/SOPHON-11.0.2-macOS-x64.dmg.ab"
+          dl dl/dmg-x64-ac "https://muse.ai/files/1510045445523144/1504877931570371/io4e1b3qv7c7poos2pvgy7q5/SOPHON-11.0.2-macOS-x64.dmg.ac"
+          dl dl/dmg-x64-ad "https://muse.ai/files/1510045445523144/1486227559598223/7i5zvq3ya6glx6ok9hpvw5mu/SOPHON-11.0.2-macOS-x64.dmg.ad"
+          dl dl/dmg-x64-ae "https://muse.ai/files/1510045445523144/1204203452265705/ms2kwc4n7mggitha1dhtcauk/SOPHON-11.0.2-macOS-x64.dmg.ae"
+          dl dl/dmg-x64-af "https://muse.ai/files/1510045445523144/1168470618901729/obl9p6qs0io1rpoaes1qxtf7/SOPHON-11.0.2-macOS-x64.dmg.af"
+          dl dl/dmg-x64-ag "https://muse.ai/files/1510045445523144/4421535314728351/3a0zszuo2bkkldle3o0epry8/SOPHON-11.0.2-macOS-x64.dmg.ag"
+          cat dl/dmg-x64-aa dl/dmg-x64-ab dl/dmg-x64-ac dl/dmg-x64-ad dl/dmg-x64-ae dl/dmg-x64-af dl/dmg-x64-ag > "dist/SOPHON-11.0.2-macOS-x64.dmg"
+          echo "365077b4c9ec0d1fd8632a7860a41f3ff9f341bca8ebe03f7dc9a448d16fe0d5  dist/SOPHON-11.0.2-macOS-x64.dmg" | sha256sum -c -
+          dl dl/appimage-aa "https://muse.ai/files/1510045445523144/1188533370573604/ry3u8p2tr1435frdbxc6cxij/SOPHON-11.0.2-Linux-x86_64.AppImage.aa"
+          dl dl/appimage-ab "https://muse.ai/files/1510045445523144/1464180405925329/d2yiksyfmgefn2b2l9tih6f5/SOPHON-11.0.2-Linux-x86_64.AppImage.ab"
+          dl dl/appimage-ac "https://muse.ai/files/1510045445523144/2219746705564847/ivc1h3rxzx2gxzib684ax0x9/SOPHON-11.0.2-Linux-x86_64.AppImage.ac"
+          dl dl/appimage-ad "https://muse.ai/files/1510045445523144/1155663757223265/3ywsw9wla7g822g75sifgumg/SOPHON-11.0.2-Linux-x86_64.AppImage.ad"
+          cat dl/appimage-aa dl/appimage-ab dl/appimage-ac dl/appimage-ad > "dist/SOPHON-11.0.2-Linux-x86_64.AppImage"
+          echo "b4a236856d017fc3939abc1a9576691e5993e9e93fba99fd05f262136eb56c4b  dist/SOPHON-11.0.2-Linux-x86_64.AppImage" | sha256sum -c -
+          dl dl/targz-aa "https://muse.ai/files/1510045445523144/1690847809491708/4z8ppx30tio6zplj96nm47r4/SOPHON-11.0.2-Linux-x64.tar.gz.aa"
+          dl dl/targz-ab "https://muse.ai/files/1510045445523144/28998980173115216/em6vmuzbq70viv0s6dn2bvnx/SOPHON-11.0.2-Linux-x64.tar.gz.ab"
+          dl dl/targz-ac "https://muse.ai/files/1510045445523144/1718267616349877/kp3eqz9gpby56jb8i0q0kn9c/SOPHON-11.0.2-Linux-x64.tar.gz.ac"
+          dl dl/targz-ad "https://muse.ai/files/1510045445523144/2092778061386482/pecdj09ndkxu6ee8lp14iuaa/SOPHON-11.0.2-Linux-x64.tar.gz.ad"
+          cat dl/targz-aa dl/targz-ab dl/targz-ac dl/targz-ad > "dist/SOPHON-11.0.2-Linux-x64.tar.gz"
+          echo "8f1efc7380ffe14b11173a2c89a1a22e804395352251722a36440fe5e7f53a37  dist/SOPHON-11.0.2-Linux-x64.tar.gz" | sha256sum -c -
+          dl dl/winzip-aa "https://muse.ai/files/1510045445523144/2431241814369953/pspn6s2o972bvmsa5lpvba4f/SOPHON-11.0.2-Windows-x64.zip.aa"
+          dl dl/winzip-ab "https://muse.ai/files/1510045445523144/1508152391274239/i5j4basanjasmgmoibt7wb7q/SOPHON-11.0.2-Windows-x64.zip.ab"
+          dl dl/winzip-ac "https://muse.ai/files/1510045445523144/1750016953413858/3ux6smq6o8dis5ibtxqyv46d/SOPHON-11.0.2-Windows-x64.zip.ac"
+          dl dl/winzip-ad "https://muse.ai/files/1510045445523144/1191518173211518/rdw0ot2u0mcr1xracwkbcrea/SOPHON-11.0.2-Windows-x64.zip.ad"
+          cat dl/winzip-aa dl/winzip-ab dl/winzip-ac dl/winzip-ad > "dist/SOPHON-11.0.2-Windows-x64.zip"
+          echo "5f41340ea91e1b2e692d8f4c478046b42accdef269dafd540952f85fe8285f0a  dist/SOPHON-11.0.2-Windows-x64.zip" | sha256sum -c -
+          dl dl/macx64-aa "https://muse.ai/files/1510045445523144/1739117701558872/sgdc5qldvrxpv9rnymdnyv8v/SOPHON-11.0.2-macOS-x64.zip.aa"
+          dl dl/macx64-ab "https://muse.ai/files/1510045445523144/3601848539976753/bhpbb7anw07eoiux41bfnra3/SOPHON-11.0.2-macOS-x64.zip.ab"
+          dl dl/macx64-ac "https://muse.ai/files/1510045445523144/1478474360499737/cgmlzm8enlkm960kyl8br6gn/SOPHON-11.0.2-macOS-x64.zip.ac"
+          dl dl/macx64-ad "https://muse.ai/files/1510045445523144/1704278148000113/r50fx0o1xhp39glxw36apq0s/SOPHON-11.0.2-macOS-x64.zip.ad"
+          cat dl/macx64-aa dl/macx64-ab dl/macx64-ac dl/macx64-ad > "dist/SOPHON-11.0.2-macOS-x64.zip"
+          echo "17dd8a1f63b913f6fc9eb4730d909b4f140ec325cb88f1d281f66c5f21d3b00c  dist/SOPHON-11.0.2-macOS-x64.zip" | sha256sum -c -
+          dl dl/macarm-aa "https://muse.ai/files/1510045445523144/1503059048438874/dqobp5r6uq8cs6iya6uaeayw/SOPHON-11.0.2-macOS-arm64.zip.aa"
+          dl dl/macarm-ab "https://muse.ai/files/1510045445523144/1796740311838489/nrswnctgimxf0ogm54fok1z7/SOPHON-11.0.2-macOS-arm64.zip.ab"
+          dl dl/macarm-ac "https://muse.ai/files/1510045445523144/1737998681301745/hwqptl79a59h3hamrp5f5bkx/SOPHON-11.0.2-macOS-arm64.zip.ac"
+          dl dl/macarm-ad "https://muse.ai/files/1510045445523144/2033803761338032/gd9t1u5gb17p816ufpgammfj/SOPHON-11.0.2-macOS-arm64.zip.ad"
+          cat dl/macarm-aa dl/macarm-ab dl/macarm-ac dl/macarm-ad > "dist/SOPHON-11.0.2-macOS-arm64.zip"
+          echo "5085ba7fe7f26a4668ae1d9c2e68037d659be651bc848051d515e4b3c0466b8a  dist/SOPHON-11.0.2-macOS-arm64.zip" | sha256sum -c -
+          dl dist/sophon-update.json "https://muse.ai/files/1510045445523144/1848471876303043/o2js45va4sp4bnmlnsyisb56/sophon-update.json.aa"
+          dl dist/sophon-update.json.sig "https://muse.ai/files/1510045445523144/2216373682291696/n2zo0p1w3vfnzx66x2f9qdzv/sophon-update.json.sig.aa"
+          dl dist/SHA256SUMS.txt "https://muse.ai/files/1510045445523144/1203931045403323/mrdzkjmwk5h22ass3vtv5kio/SHA256SUMS.txt.aa"
+      - name: Notes de version
+        run: |
+          cat > dist/notes-11.0.2.md <<'NOTES'
+          # SOPHON 11.0.2 — Vraie connexion par compte et vague de correctifs
+
+          ## La vraie connexion par compte
+          - Dans Fournisseurs, chaque fournisseur par compte (ChatGPT, Claude, Muse) affiche son **état réel** : Non installé, Non connecté, Connecté ou État inconnu.
+          - Bouton **« Se connecter »** : SOPHON ouvre le programme officiel, qui te renvoie sur le site de ton compte pour te connecter et autoriser. SOPHON ne voit ni mot de passe ni jeton.
+          - Le bouton **Tester fait désormais un vrai mini-appel** : impossible d'obtenir un « OK » sans connexion réelle (avant, un simple contrôle de version suffisait).
+
+          ## Correctifs (audit complet : 31 défauts corrigés)
+          - **Mises à jour** : un échec de lecture ou de vérification du fichier de mise à jour n'affiche plus « SOPHON est à jour » mais un message d'erreur honnête ; le fichier de mise à jour est désormais **signé** et l'application refuse un fichier non signé ou modifié ; sous Windows, SOPHON ne se ferme plus si l'installeur échoue à démarrer, et l'ancienne version est conservée tant que la nouvelle n'a pas démarré correctement ; sous macOS, l'ancienne version n'est plus supprimée trop tôt.
+          - **État « prêt » honnête** : le pack Strata et les fournisseurs en ligne ne sont plus déclarés prêts sans vérification réelle.
+          - **Recherche web** : vrai test du moteur enregistré, bouton « Tester la recherche », état « vérifiée le … ».
+          - **Proactivité** : les marqueurs de contrôle ne bougent plus après un échec de lecture, la case « Silence si rien de nouveau » est réellement branchée, et une source illisible est signalée au lieu d'être confondue avec « rien de nouveau ».
+          - **Voix** : les replis de micro et de sortie audio sont affichés, la barre du mot d'éveil ne dit plus « À l'écoute » au repos, les voix sont vérifiées sur leurs fichiers réels.
+          - **Connexions** : les tests Todoist, Home Assistant et iCal prouvent désormais quelque chose de précis, et la date de dernière vérification réussie est affichée.
+          - **Android** : l'écran d'accueil dit la vérité — l'accès distant automatique est « en préparation » ; une adresse distante en clair (http) déclenche un avertissement explicite avant connexion.
+
+          ## Non inclus
+          - La vérification disque du pack Strata « installé » reste sur son marqueur actuel : Strata ne fournit pas de chemin stable documenté, mieux vaut ne rien inventer.
+          NOTES
+      - name: Creer la release 11.0.2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create Sophon-V11.0.2 --repo "$GITHUB_REPOSITORY" --title "SOPHON 11.0.2" --notes-file dist/notes-11.0.2.md dist/SOPHON-11.0.2-macOS-arm64.dmg dist/SOPHON-11.0.2-macOS-x64.dmg dist/sophon-update.json dist/sophon-update.json.sig dist/SOPHON-11.0.2-Linux-x86_64.AppImage dist/SOPHON-11.0.2-Linux-x64.tar.gz dist/SOPHON-11.0.2-Windows-x64.zip dist/SOPHON-11.0.2-macOS-x64.zip dist/SOPHON-11.0.2-macOS-arm64.zip dist/SHA256SUMS.txt
