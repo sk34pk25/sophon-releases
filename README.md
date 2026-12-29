@@ -4,7 +4,7 @@ Ce dépôt ne contient que les versions publiées de SOPHON : les installeurs po
 
 ## Dernière version
 
-[SOPHON 10.2.0](https://github.com/sk34pk25/sophon-releases/releases/tag/Sophon-V10.2.0) améliore la vision locale, la reprise après compression, la conversation vocale et les rappels.
+[SOPHON 13.0.6](https://github.com/sk34pk25/sophon-releases/releases/tag/Sophon-V13.0.6) rend les longues discussions plus rapides, fiabilise la voix, les rappels et les bots, et corrige des failles de sécurité. La mise à jour est conseillée à tous.
 
 ## Installer
 
